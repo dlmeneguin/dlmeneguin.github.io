@@ -4,60 +4,92 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileMenu = document.getElementById('mobile-menu');
   const iconMenu = document.getElementById('icon-menu');
   const iconClose = document.getElementById('icon-close');
-  const navLogo = document.getElementById('nav-logo');
   const navBtns = document.querySelectorAll('[data-nav]');
   const scrollElements = document.querySelectorAll('[data-scroll-to]');
-  
+
   let menuOpen = false;
+  let headerScrolled = false;
 
-  // Toggle Mobile Menu
-  function toggleMenu() {
-    menuOpen = !menuOpen;
-    mobileMenu.classList.toggle('open', menuOpen);
-    iconMenu.style.display = menuOpen ? 'none' : 'block';
-    iconClose.style.display = menuOpen ? 'block' : 'none';
+  function toggleMenu(forceState) {
+    menuOpen = typeof forceState === 'boolean' ? forceState : !menuOpen;
+    if (mobileMenu) mobileMenu.classList.toggle('open', menuOpen);
+    if (hamburger) {
+      hamburger.setAttribute('aria-expanded', String(menuOpen));
+      hamburger.setAttribute('aria-label', menuOpen ? 'Close navigation menu' : 'Open navigation menu');
+    }
+    if (iconMenu) iconMenu.style.display = menuOpen ? 'none' : 'block';
+    if (iconClose) iconClose.style.display = menuOpen ? 'block' : 'none';
   }
 
-  if (hamburger) hamburger.addEventListener('click', toggleMenu);
+  if (hamburger) hamburger.addEventListener('click', () => toggleMenu());
 
-  // Smooth Scroll Trigger
-  scrollElements.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const targetId = btn.getAttribute('data-scroll-to');
-      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
-      if (menuOpen) toggleMenu();
-    });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menuOpen) {
+      toggleMenu(false);
+      hamburger?.focus();
+    }
   });
 
-  // Logo top reset click
-  if (navLogo) {
-    navLogo.addEventListener('click', (e) => {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-
-  // Header background state adjustment on scroll
-  window.addEventListener('scroll', () => {
-    header.classList.toggle('scrolled', window.scrollY > 20);
-  }, { passive: true });
-
-  // Intersection Observer for Scroll Spy (Highlight Links)
-  const sections = ['about', 'projects', 'contact'];
-  sections.forEach(id => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        navBtns.forEach(b => b.classList.toggle('active', b.dataset.nav === id));
+  function setActiveNav(id) {
+    navBtns.forEach((b) => {
+      const active = b.dataset.nav === id;
+      b.classList.toggle('active', active);
+      if (active) {
+        b.setAttribute('aria-current', 'location');
+      } else {
+        b.removeAttribute('aria-current');
       }
-    }, { threshold: 0.3 }).observe(el);
+    });
+  }
+
+  // Unified smooth navigation (navbar logo, nav links, hero CTAs, and footer)
+  scrollElements.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const targetId = btn.getAttribute('data-scroll-to');
+      if (!targetId) return;
+      e.preventDefault();
+      if (window.PortfolioStage && typeof window.PortfolioStage.scrollToStage === 'function') {
+        window.PortfolioStage.scrollToStage(targetId);
+      } else if (targetId === 'hero') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+      }
+      if (menuOpen) toggleMenu(false);
+    });
   });
 
-  // Reveal Animations on scroll
-  document.querySelectorAll('.reveal').forEach(el => {
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) e.target.classList.add('visible');
-    }, { threshold: 0.12 }).observe(el);
+  // Update header scrolled state only when threshold actually changes
+  function syncHeaderScrolled() {
+    if (!header) return;
+    const isScrolled = window.scrollY > 20;
+    if (isScrolled !== headerScrolled) {
+      headerScrolled = isScrolled;
+      header.classList.toggle('scrolled', isScrolled);
+    }
+  }
+  window.addEventListener('scroll', syncHeaderScrolled, { passive: true });
+  syncHeaderScrolled();
+
+  // Sync active nav with particle morph engine
+  window.addEventListener('portfolio:stage-change', (e) => {
+    if (e.detail && e.detail.id) {
+      setActiveNav(e.detail.id);
+    }
+  });
+
+  // Single shared IntersectionObserver fallback (when reduced-motion disables particle morph)
+  const spyObserver = new IntersectionObserver((entries) => {
+    if (window.PortfolioStage && window.PortfolioStage.isParticleStageEnabled()) return;
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        setActiveNav(entry.target.id);
+      }
+    });
+  }, { threshold: 0.35 });
+
+  ['hero', 'about', 'projects', 'contact'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) spyObserver.observe(el);
   });
 });

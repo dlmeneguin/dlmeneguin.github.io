@@ -3,68 +3,79 @@ document.addEventListener('DOMContentLoaded', () => {
   const successBox = document.getElementById('success-box');
   const btnResetForm = document.getElementById('btn-reset-form');
 
-  //Cria e injeta o script do EmailJS
+  if (!contactForm || !successBox) return;
+
+  const titleEl = successBox.querySelector('.title');
+  const textEl = successBox.querySelector('p');
+  const submitBtn = contactForm.querySelector('button[type="submit"]');
+  const inpName = document.getElementById('inp-name');
+  const inpEmail = document.getElementById('inp-email');
+  const inpMsg = document.getElementById('inp-msg');
+
+  let emailJsReady = false;
+
+  // Load EmailJS lazily without blocking page render
   const script = document.createElement('script');
-  script.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js";
-  script.type = 'text/javascript';
+  script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js';
+  script.async = true;
+  script.onload = () => {
+    if (typeof emailjs !== 'undefined') {
+      emailjs.init('OjFuqLsTf8livxHig');
+      emailJsReady = true;
+    }
+  };
   document.head.appendChild(script);
 
-  //Inicializa o EmailJS assim que o script terminar de carregar
-  script.onload = function() {
-      emailjs.init("OjFuqLsTf8livxHig"); 
-      console.log("EmailJS pronto para uso!");
-  };
-
-  //Função para restaurar o texto padrão do box de sucesso
-  function resetSuccessBoxText() {
-    successBox.querySelector(".title").innerText = "Message sent.";
-    successBox.querySelector("p").innerText = "I'll get back to you within 48 hours.";
-    btnResetForm.innerText = "Send another →";
+  function resetSuccessCopy() {
+    if (titleEl) titleEl.textContent = 'Message sent.';
+    if (textEl) textEl.textContent = "I'll get back to you within 48 hours.";
+    if (btnResetForm) btnResetForm.textContent = 'Send another →';
   }
 
-  //Modificada para lidar com a interface baseada no resultado
-  async function sendEmail() {
+  function sendEmail() {
     const templateParams = {
-      from_email: document.getElementById("inp-email").value,
-      from_name: document.getElementById("inp-name").value,
-      message: document.getElementById("inp-msg").value
+      from_email: inpEmail ? inpEmail.value.trim() : '',
+      from_name: inpName ? inpName.value.trim() : '',
+      message: inpMsg ? inpMsg.value.trim() : ''
     };
 
-    //Certifica que o texto padrão está limpo antes de exibir
-    resetSuccessBoxText();
-
-    //Desativa o botão de envio ou muda o estado visual enquanto carrega (opcional, mas bom)
+    resetSuccessCopy();
     contactForm.style.display = 'none';
     successBox.classList.add('show');
-    successBox.querySelector(".title").innerText = "Sending...";
+
+    if (!emailJsReady || typeof emailjs === 'undefined') {
+      if (titleEl) titleEl.textContent = 'Email service unavailable';
+      if (textEl) {
+        textEl.textContent = 'Please try again in a moment, or email dl.meneguin@gmail.com directly.';
+      }
+      if (btnResetForm) btnResetForm.textContent = 'Try again';
+      return;
+    }
+
+    if (submitBtn) submitBtn.disabled = true;
+    if (titleEl) titleEl.textContent = 'Sending…';
 
     emailjs.send('service_dlmeneguin', 'template_t7qir5v', templateParams)
-      .then((response) => {
-         console.log('SUCCESS!', response.status, response.text);
-         //Restaura para o texto de sucesso real
-         resetSuccessBoxText();
+      .then(() => {
+        if (submitBtn) submitBtn.disabled = false;
+        resetSuccessCopy();
       }, (error) => {
-         console.log('FAILED...', error);
-         
-         //Altera os textos exibindo o erro capturado corretamente neste escopo
-         successBox.querySelector(".title").innerText = "Email failed";
-         
-         const errorMessage = error.text || error.message || JSON.stringify(error);
-         successBox.querySelector("p").innerText = `(${errorMessage}) If the error persists, send an email directly to dl.meneguin@gmail.com`;
-         
-         btnResetForm.innerText = "Try again";
+        if (submitBtn) submitBtn.disabled = false;
+        if (titleEl) titleEl.textContent = 'Email failed';
+        const errorMessage = (error && (error.text || error.message)) || 'Unknown error';
+        if (textEl) {
+          textEl.textContent = `(${errorMessage}) If the error persists, send an email directly to dl.meneguin@gmail.com`;
+        }
+        if (btnResetForm) btnResetForm.textContent = 'Try again';
       });
   }
 
-  if (contactForm && successBox) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      //Executa a função assíncrona que gerencia o fluxo visual internamente
-      sendEmail();
-    });
-  }
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    sendEmail();
+  });
 
-  if (btnResetForm && contactForm && successBox) {
+  if (btnResetForm) {
     btnResetForm.addEventListener('click', () => {
       contactForm.reset();
       contactForm.style.display = 'block';

@@ -3,188 +3,243 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0d10" />
+  <meta name="description" content="Daniel Meneguin — Computer Science student at USP and full-stack software developer in São Paulo." />
   <title>Daniel Meneguin — Developer</title>
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <div id="blob"></div>
-  <div id="bg-layer"></div>
+  <div id="blob" aria-hidden="true"></div>
+  <div id="bg-layer" aria-hidden="true"></div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
 
   <header id="header">
     <div class="container">
-      <nav>
-        <a href="#" class="nav-logo" id="nav-logo">
-          <span class="ak">DL</span>
-          <span class="name">/ Daniel Meneguin</span>
+      <nav aria-label="Primary">
+        <a href="#hero" class="nav-logo" id="nav-logo" data-scroll-to="hero">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span class="name">Daniel Meneguin</span>
         </a>
         <ul class="nav-links">
-          <li><button data-scroll-to="about" data-nav="about">01 / About</button></li>
-          <li><button data-scroll-to="projects" data-nav="projects">02 / Projects</button></li>
-          <li><button data-scroll-to="contact" data-nav="contact">03 / Contact</button></li>
+          <li><button type="button" data-scroll-to="about" data-nav="about">About</button></li>
+          <li><button type="button" data-scroll-to="projects" data-nav="projects">Work</button></li>
+          <li><button type="button" data-scroll-to="contact" data-nav="contact">Contact</button></li>
         </ul>
-        <a href="mailto:dl.meneguin@gmail.com" class="nav-hire">
-          <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          Hire me
-        </a>
-        <button class="hamburger" id="hamburger">
-          <svg id="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
-          <svg id="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <div class="nav-actions">
+          <a href="assets/Daniel_Meneguin_CV-english.pdf" class="nav-hire" target="_blank" rel="noopener noreferrer">
+            Resume
+            <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+          </a>
+        </div>
+        <button type="button" class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg id="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg id="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </nav>
     </div>
+    <div class="nav-progress" aria-hidden="true"></div>
     <div class="mobile-menu" id="mobile-menu">
       <ul>
-        <li><button data-scroll-to="about">01 / About</button></li>
-        <li><button data-scroll-to="projects">02 / Projects</button></li>
-        <li><button data-scroll-to="contact">03 / Contact</button></li>
+        <li><button type="button" data-scroll-to="about">About</button></li>
+        <li><button type="button" data-scroll-to="projects">Work</button></li>
+        <li><button type="button" data-scroll-to="contact">Contact</button></li>
+        <li><a href="assets/Daniel_Meneguin_CV-english.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
       </ul>
     </div>
   </header>
 
-  <section id="hero">
-    <div class="hero-inner">
-      <div class="hero-eyebrow"><span class="line"></span>Full-stack developer · São Paulo, BR</div>
-      <h1>
-        <span style="display:block;color:var(--fg)">Turning</span>
-        <span style="display:block;color:var(--fg)">complex logic into</span>
-        <span style="color:var(--primary)">robust software.</span>
-      </h1>
-      <p class="hero-body">I design and build performant and reliable software, solving the problem twice: once on paper, once in production.</p>
-      <div class="hero-btns">
-        <button class="btn-primary" data-scroll-to="projects">
-          View work
-          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-        </button>
-        <button class="btn-secondary" data-scroll-to="contact">Get in touch</button>
-      </div>
-    </div>
-    <div class="scroll-hint">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-    </div>
-  </section>
-
-  <section id="about" style="position:relative;z-index:10;">
-    <div class="section-inner">
-      <div class="section-header reveal"><span class="section-num">01 /</span><h2>About Me</h2></div>
-      <div class="about-grid">
-        <div class="about-bio reveal" style="transition-delay:0.1s">
-          <p>
-            I'm Daniel Meneguin, a Computer Science student at University of São Paulo (USP) and full-stack developer. 
-            I like taking a real problem and turning it into software people actually use.
-          </p>
-          <p>  
-            My background combines math and computation fundamentals with hands-on development.
-            Competitive programming and database design taught me to think about efficiency before writing the first line of code.
-          </p>
-          <p>
-            I actively architect and maintain independent projects, working across SQL schemas,
-            backend APIs, and cross-platform mobile apps.
-          </p>
-          <div class="about-links">
-            <a href="https://github.com/dlmeneguin">
-              <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-              GitHub
-            </a>
-            <a href="assets/Daniel_Meneguin_CV-english.pdf">
-              <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-              Resume
-            </a>
+  <main id="page">
+    <section id="hero" class="morph-section">
+      <div class="hero-inner">
+        <div class="hero-masthead">
+          <h1 class="hero-name">Daniel Meneguin</h1>
+          <div class="hero-divider" aria-hidden="true">
+            <span class="hero-accent-rule"></span>
           </div>
         </div>
-        <div class="skills-grid reveal" style="transition-delay:0.22s">
-          <div class="skill-card"><div class="skill-cat">Languages</div><ul><li>Python</li><li>JavaScript</li><li>Dart</li><li>C/C++</li><li>SQL</li></ul></div>
-          <div class="skill-card"><div class="skill-cat">Backend & Data</div><ul><li>Flask</li><li>FastAPI</li><li>PostgreSQL/MySQL</li><li>Oauth2</li><li>WebSockets</li></ul></div>
-          <div class="skill-card"><div class="skill-cat">Frontend & Mobile</div><ul><li>React</li><li>Flutter</li><li>HTML/CSS</li><li>Figma</li></ul></div>
-          <div class="skill-card"><div class="skill-cat">Infra & Tools</div><ul><li>Git/Github</li><li>Cloudflare</li><li>Render/Oracle Cloud</li><li>Linux</li></ul></div>
+
+        <div class="hero-grid">
+          <div class="hero-intro">
+            <p class="hero-lead">
+              Computer Science student at USP building web platforms, backend APIs, and local-first apps from São Paulo.
+            </p>
+            <div class="hero-btns">
+              <button type="button" class="btn-primary" data-scroll-to="projects">
+                See projects
+                <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+              </button>
+              <button type="button" class="btn-secondary" data-scroll-to="contact">Get in touch</button>
+            </div>
+          </div>
+
+          <dl class="hero-index">
+            <div class="hero-index-row">
+              <dt>Latest</dt>
+              <dd>
+                <button type="button" class="hero-index-link" data-scroll-to="projects">
+                  <span class="hero-index-title">Quórum</span>
+                  <span class="hero-index-meta">Local-first personal finance app in Flutter and SQLite</span>
+                </button>
+              </dd>
+            </div>
+            <div class="hero-index-row">
+              <dt>Live</dt>
+              <dd>
+                <a href="https://estudai.uk/" class="hero-index-link" target="_blank" rel="noopener noreferrer">
+                  <span class="hero-index-title">Estudai</span>
+                  <span class="hero-index-meta">Real-time study platform built with Flask and WebSockets</span>
+                </a>
+              </dd>
+            </div>
+            <div class="hero-index-row">
+              <dt>Academic</dt>
+              <dd>
+                <button type="button" class="hero-index-link" data-scroll-to="about">
+                  <span class="hero-index-title">University of São Paulo</span>
+                  <span class="hero-index-meta">B.S. in Computer Science, 2026-2030</span>
+                </button>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-foot">
+          <span>São Paulo, Brazil</span>
+          <button type="button" class="hero-scroll-btn" data-scroll-to="about">
+            Scroll to explore
+          </button>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="projects" style="position:relative;z-index:10;">
-    <div class="section-inner">
-      <div class="section-header reveal"><span class="section-num">02 /</span><h2>Selected Work</h2></div>
-      <div class="projects-grid reveal">
+    <div class="morph-spacer" aria-hidden="true"></div>
 
-        <div class="project-card" style="transition-delay: 0s">
-          <div class="project-meta"><span>001</span><span>2025</span></div>
-          <div><div class="project-title">Estudai</div><div class="project-subtitle">Gamified study engagement</div></div>
-          <p class="project-desc">Web platform designed to make studying more engaging through social accountability. Students track their progress over time and compare performance with friends through charts and individual reports. Built with Flask (Python), featuring secure authentication, real-time communication via WebSockets, and asynchronous task processing.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">HTML/CSS</span><span class="tag">Render/Oracle Cloud</span><span class="tag">PostgreSQL</span><span class="tag">WebSockets</span></div>
-          <div class="project-links">
-            <a href="https://estudai.uk/"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> Live</a>
+    <section id="about" class="morph-section">
+      <div class="section-inner">
+        <div class="section-header"><span class="section-num">01 /</span><h2>About Me</h2></div>
+        <div class="about-grid">
+          <div class="about-bio">
+            <p>
+              I'm Daniel Meneguin, a Computer Science student at University of São Paulo (USP) and full-stack developer.
+              I like taking a real problem and turning it into software people actually use.
+            </p>
+            <p>
+              My background combines math and computation fundamentals with hands-on development.
+              Competitive programming and database design taught me to think about efficiency before writing the first line of code.
+            </p>
+            <p>
+              I actively architect and maintain independent projects, working across SQL schemas,
+              backend APIs, and cross-platform mobile apps.
+            </p>
+            <div class="about-links">
+              <a href="https://github.com/dlmeneguin" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                GitHub
+              </a>
+              <a href="assets/Daniel_Meneguin_CV-english.pdf" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                Resume
+              </a>
+            </div>
           </div>
-        </div>
-      
-        <div class="project-card" style="transition-delay: 0.12s">
-          <div class="project-meta"><span>002</span><span>2026</span></div>
-          <div><div class="project-title">Quórum</div><div class="project-subtitle">Personal finance app</div></div>
-          <p class="project-desc">Local-first personal finance app for Windows and Android, built with Flutter and Dart. Users manage multiple accounts, track income and expenses, set monthly budgets, and monitor financial goals, all stored entirely on-device, with no mandatory cloud account. Optionally syncs across devices via Google Drive using a last-write-wins merge strategy. Integrates with Pluggy for automatic transaction imports via Open Finance, and includes a dedicated Pix module for generating QR codes, copy-paste payloads, and preset-amount payments for any key type.</p>
-          <div class="tags"><span class="tag">Dart</span><span class="tag">Flutter</span><span class="tag">SQLite</span><span class="tag">Oauth2</span></div>
-          <div class="project-links">
-            <a href="https://github.com/dlmeneguin/quorum"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> Source</a>
+          <div class="skills-grid">
+            <div class="skill-card"><div class="skill-cat">Languages</div><ul><li>Python</li><li>JavaScript</li><li>Dart</li><li>C/C++</li><li>SQL</li></ul></div>
+            <div class="skill-card"><div class="skill-cat">Backend &amp; Data</div><ul><li>Flask</li><li>FastAPI</li><li>PostgreSQL/MySQL</li><li>OAuth2</li><li>WebSockets</li></ul></div>
+            <div class="skill-card"><div class="skill-cat">Frontend &amp; Mobile</div><ul><li>React</li><li>Flutter</li><li>HTML/CSS</li><li>Figma</li></ul></div>
+            <div class="skill-card"><div class="skill-cat">Infra &amp; Tools</div><ul><li>Git/GitHub</li><li>Cloudflare</li><li>Render/Oracle Cloud</li><li>Linux</li></ul></div>
           </div>
-        </div>
-      
-      </div>
-      <div class="projects-more reveal" style="transition-delay:0.3s">
-        <a href="https://github.com/dlmeneguin/">View all projects on GitHub <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" style="position:relative;z-index:10;">
-    <div class="section-inner">
-      <div class="section-header reveal"><span class="section-num">03 /</span><h2>Get in Touch</h2></div>
-      <div class="contact-grid">
-        <div class="contact-copy reveal" style="transition-delay:0.1s">
-          <p>I'm open to new projects, consulting engagements, and full-time roles. If you have something interesting, let's talk.</p>
-          <div class="contact-info">
-            <div class="contact-info-row"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>dl.meneguin@gmail.com</span></div>
-            <div class="contact-info-row"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>São Paulo, Brasil (BRT)</span></div>
-            <div class="contact-info-row"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>linkedin.com/in/daniel-meneguin</span></div>
-            <div class="contact-info-row"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>github.com/dlmeneguin</span></div>
-          </div>
-        </div>
-        <div class="reveal" style="transition-delay:0.22s">
-          <div class="success-box" id="success-box">
-            <div class="title">Message sent.</div>
-            <p>I'll get back to you within 48 hours.</p>
-            <button id="btn-reset-form">Send another →</button>
-          </div>
-          <form id="contact-form">
-            <div class="form-group"><label for="inp-name">Name</label><input id="inp-name" type="text" required placeholder="Your name" /></div>
-            <div class="form-group"><label for="inp-email">Email</label><input id="inp-email" type="email" required placeholder="you@example.com" /></div>
-            <div class="form-group"><label for="inp-msg">Message</label><textarea id="inp-msg" rows="5" required placeholder="What are you working on?"></textarea></div>
-            <button type="submit" class="btn-send">
-              <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-              Send message
-            </button>
-          </form>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer>
-    <div class="footer-inner">
-      <nav class="footer-nav">
-        <button data-scroll-to="about">01 / About</button>
-        <button data-scroll-to="projects">02 / Projects</button>
-        <button data-scroll-to="contact">03 / Contact</button>
-      </nav>
-    </div>
-  </footer>
+    <div class="morph-spacer" aria-hidden="true"></div>
+
+    <section id="projects" class="morph-section">
+      <div class="section-inner">
+        <div class="section-header"><span class="section-num">02 /</span><h2>Selected Work</h2></div>
+        <div class="projects-grid">
+
+          <div class="project-card">
+            <div class="project-meta"><span>001</span><span>2025</span></div>
+            <div><div class="project-title">Estudai</div><div class="project-subtitle">Gamified study engagement</div></div>
+            <p class="project-desc">Web platform designed to make studying more engaging through social accountability. Students track their progress over time and compare performance with friends through charts and individual reports. Built with Flask (Python), featuring secure authentication, real-time communication via WebSockets, and asynchronous task processing.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">HTML/CSS</span><span class="tag">Render/Oracle Cloud</span><span class="tag">PostgreSQL</span><span class="tag">WebSockets</span></div>
+            <div class="project-links">
+              <a href="https://estudai.uk/" target="_blank" rel="noopener noreferrer"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> Live</a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-meta"><span>002</span><span>2026</span></div>
+            <div><div class="project-title">Quórum</div><div class="project-subtitle">Personal finance app</div></div>
+            <p class="project-desc">Local-first personal finance app for Windows and Android, built with Flutter and Dart. Users manage multiple accounts, track income and expenses, set monthly budgets, and monitor financial goals, all stored entirely on-device, with no mandatory cloud account. Optionally syncs across devices via Google Drive using a last-write-wins merge strategy. Integrates with Pluggy for automatic transaction imports via Open Finance, and includes a dedicated Pix module for generating QR codes, copy-paste payloads, and preset-amount payments for any key type.</p>
+            <div class="tags"><span class="tag">Dart</span><span class="tag">Flutter</span><span class="tag">SQLite</span><span class="tag">OAuth2</span></div>
+            <div class="project-links">
+              <a href="https://github.com/dlmeneguin/quorum" target="_blank" rel="noopener noreferrer"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> Source</a>
+            </div>
+          </div>
+
+        </div>
+        <div class="projects-more">
+          <a href="https://github.com/dlmeneguin/" target="_blank" rel="noopener noreferrer">View all projects on GitHub <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="morph-spacer" aria-hidden="true"></div>
+
+    <section id="contact" class="morph-section">
+      <div class="section-inner">
+        <div class="section-header"><span class="section-num">03 /</span><h2>Get in Touch</h2></div>
+        <div class="contact-grid">
+          <div class="contact-copy">
+            <p>I'm open to new projects, consulting engagements, and full-time roles. If you have something interesting, let's talk.</p>
+            <div class="contact-info">
+              <div class="contact-info-row"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a href="mailto:dl.meneguin@gmail.com">dl.meneguin@gmail.com</a></div>
+              <div class="contact-info-row"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>São Paulo, Brasil (BRT)</span></div>
+              <div class="contact-info-row"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><a href="https://linkedin.com/in/daniel-meneguin" target="_blank" rel="noopener noreferrer">linkedin.com/in/daniel-meneguin</a></div>
+              <div class="contact-info-row"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><a href="https://github.com/dlmeneguin" target="_blank" rel="noopener noreferrer">github.com/dlmeneguin</a></div>
+            </div>
+          </div>
+          <div>
+            <div class="success-box" id="success-box" role="status" aria-live="polite">
+              <div class="title">Message sent.</div>
+              <p>I'll get back to you within 48 hours.</p>
+              <button type="button" id="btn-reset-form">Send another →</button>
+            </div>
+            <form id="contact-form">
+              <div class="form-group"><label for="inp-name">Name</label><input id="inp-name" name="name" type="text" autocomplete="name" required placeholder="Your name…" /></div>
+              <div class="form-group"><label for="inp-email">Email</label><input id="inp-email" name="email" type="email" autocomplete="email" spellcheck="false" required placeholder="you@example.com…" /></div>
+              <div class="form-group"><label for="inp-msg">Message</label><textarea id="inp-msg" name="message" rows="4" required placeholder="What are you working on?"></textarea></div>
+              <button type="submit" class="btn-send">
+                <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                Send message
+              </button>
+            </form>
+          </div>
+        </div>
+        <footer class="stage-footer">
+          <nav class="footer-nav" aria-label="Footer">
+            <button type="button" data-scroll-to="hero">00 / Top</button>
+            <button type="button" data-scroll-to="about">01 / About</button>
+            <button type="button" data-scroll-to="projects">02 / Projects</button>
+            <button type="button" data-scroll-to="contact">03 / Contact</button>
+          </nav>
+        </footer>
+      </div>
+    </section>
+  </main>
 
   <script src="js/effects.js"></script>
+  <script src="js/particles.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/form.js"></script>
 </body>
